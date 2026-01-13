@@ -327,8 +327,8 @@ export default {
       // 讓d3抓svg，並寫入寬高
       var svg = await d3
         .select("#svg")
-        .attr("width", width) //width 關鍵!!暫時
-        .attr("height", 900)
+        .attr("width", "100%")
+        .attr("height", "auto")
         .attr("viewBox", `0 0 ${width} 900`); // -200 100 1 900  原.attr("viewBox", `0 0 ${width} 900`);
       // 讓d3抓GeoJSON檔，並寫入path的路徑 data:geometry
       var url = "front_assets/taiwan.geojson";
@@ -376,6 +376,8 @@ export default {
 <style>
 #svg {
   fill: #12213a;
+  width: 100%;
+  height: auto;
 }
 #svg :hover {
   fill: #ffa9ab;
@@ -391,6 +393,7 @@ export default {
 }
 #MapAll {
   background-color: #12213a;
+  padding: 20px 0;
 }
 /* .taiwan-bar {
   position: absolute;
@@ -403,6 +406,7 @@ export default {
   /* right: 200px; */
   /* bottom: 520px; */
   font-size: 50px;
+  padding: 20px 0;
 }
 .bar-title h1 {
   font-size: 100px;
@@ -413,6 +417,54 @@ export default {
   font-size: 56px;
 }
 .bar-data {
-  margin-top: 150px;
+  margin-top: 50px;
+  overflow-x: auto;
+}
+
+/* 響應式設計 */
+@media (max-width: 1366px) {
+  .bar-title h1 {
+    font-size: 60px;
+  }
+  .bar-title h2 {
+    font-size: 36px;
+  }
+  .bar-data {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bar-title {
+    font-size: 30px;
+    padding: 10px 0;
+  }
+  .bar-title h1 {
+    font-size: 48px;
+  }
+  .bar-title h2 {
+    font-size: 28px;
+  }
+  .bar-data {
+    margin-top: 20px;
+  }
+  .county-borders {
+    stroke-width: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bar-title h1 {
+    font-size: 36px;
+  }
+  .bar-title h2 {
+    font-size: 20px;
+  }
+  .bar-data {
+    margin-top: 15px;
+  }
+  #MapAll {
+    padding: 10px 0;
+  }
 }
 </style>
