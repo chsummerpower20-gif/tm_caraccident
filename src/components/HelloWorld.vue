@@ -97,7 +97,7 @@ export default {
     },
     GetTaiwanAlongapi() {
       this.$axios
-        .post("https://taiwanmapnginx.onrender.com/outapi/AccLocCbiAjax", {
+        .post("https://taiwanmapnginx.onrender.com/outapi/api/AccLocCbiAjax", {
           Cyear: "110",
           Month: "ALL",
           City: "臺南市",
