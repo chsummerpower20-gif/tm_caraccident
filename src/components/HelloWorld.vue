@@ -122,7 +122,7 @@ export default {
     },
     async GetTaiwanAccapi(datacity_in) {
       this.$axios
-        .post("outapi/api/AccLocCbiAjax", {
+        .post("https://taiwanmapnginx.onrender.com/outapi/api/AccLocCbiAjax", {
           Cyear: "110",
           Month: "ALL",
           City: datacity_in,
